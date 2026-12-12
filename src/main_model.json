@@ -22,6 +22,7 @@
     "use_convlstm": true
   },
   "protocol": {
+    "seeds": [11, 22, 33],
     "epochs": 20,
     "batch_size": 16,
     "accum_steps": 2,

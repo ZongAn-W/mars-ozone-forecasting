@@ -1,6 +1,6 @@
-# Mars ozone forecasting with a shared seasonal–topographic gate
+﻿# Mars ozone forecasting with a shared seasonal–topographic gate
 
-This repository contains the core code for the paper's multi-step Mars ozone forecasting experiment. It includes the frozen three-position additive shared-gate model, its training and evaluation pipeline, and the configuration used for the primary experiment.
+This repository contains the model, data preparation, and evaluation code for the paper's primary multi-step Mars ozone forecasting experiment. It implements the three-position additive shared gate and the reported 70/15/15 chronological evaluation protocol.
 
 ## Model and experiment
 
@@ -10,9 +10,9 @@ This repository contains the core code for the paper's multi-step Mars ozone for
 - Model: `GateCompositionSimVP` with one shared additive gate at `enc_out`, `block`, and `dec_in`
 - Parameter count: 598,754
 - Data split: chronological 70/15/15 split using `strict_timeline_windows_v1`
-- Training configuration: 20 epochs, effective batch size 16, learning rate 0.001, seed 11, early-stopping patience 5
+- Training configuration: at most 20 epochs, effective batch size 16, learning rate 0.001, seeds 11/22/33, early-stopping patience 5
 
-The complete model configuration is in [`src/main_model.json`](src/main_model.json). The training script records metrics, checkpoints, and run metadata under `outputs/`.
+The model and training configuration is in [`src/main_model.json`](src/main_model.json). The training script records metrics, checkpoints, and run metadata under `outputs/`.
 
 ## Repository layout
 
@@ -81,10 +81,17 @@ python src/train.py --dry-run --device cpu
 
 Training requires the full input dataset. The dry run loads the data and executes a model forward pass, so it also requires the data files.
 
+To evaluate a trained checkpoint on the test split, specify its seed and path:
+
+```bash
+python src/train.py --seed 11 --checkpoint outputs/paper-main/seed-11/best.pth
+```
+
 ## Citation
 
-Please cite the software using the metadata in [`CITATION.cff`](CITATION.cff). The repository is intended to accompany the associated paper. Add the paper's full bibliographic citation here after publication.
+Please cite the software using the metadata in [`CITATION.cff`](CITATION.cff). The paper's Data Availability statement links to this repository.
 
 ## License
 
-The source project currently reserves all rights. See [`LICENSE`](LICENSE) for the terms that apply to this repository.
+The authors reserve all rights. See [`LICENSE`](LICENSE) for the terms that apply to this repository.
+
