@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using this metadata."
+type: software
+title: "Mars ozone forecasting with a shared seasonal-topographic gate"
+authors:
+  - given-names: "Qizheng"
+    family-names: "Huang"
+  - given-names: "Haotian"
+    family-names: "Wang"
+  - given-names: "Rui"
+    family-names: "Li"
+repository-code: "https://github.com/ZongAn-W/mars-ozone-forecasting"
+url: "https://github.com/ZongAn-W/mars-ozone-forecasting"
+abstract: >-
+  Core code and experiment configuration for multi-step spatiotemporal
+  forecasting of Martian ozone with a shared seasonal-topographic gate.

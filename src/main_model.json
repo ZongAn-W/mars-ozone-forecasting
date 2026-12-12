@@ -1,0 +1,40 @@
+{
+  "name": "three_point_additive_shared_gate",
+  "model_file": "src/models/gate_composition_cnn.py",
+  "build_config": {
+    "in_channels": 5,
+    "window": 20,
+    "horizon": 20,
+    "height": 36,
+    "width": 72,
+    "selected_channels": ["U", "V", "S", "T"],
+    "convlstm_hidden_dim": 16,
+    "spatial_hidden_dim": 64,
+    "temporal_hidden_dim": 128,
+    "num_temporal_blocks": 2,
+    "dropout": 0.1,
+    "gate_hidden_dim": 32,
+    "initial_gate_strength": 1.0,
+    "gate_positions": "enc_out,block,dec_in",
+    "combine_mode": "add",
+    "per_position_strength": false,
+    "per_step_calibration": false,
+    "use_convlstm": true
+  },
+  "protocol": {
+    "epochs": 20,
+    "batch_size": 16,
+    "accum_steps": 2,
+    "learning_rate": 0.001,
+    "early_stopping_patience": 5,
+    "seed": 11,
+    "window": 20,
+    "horizon": 20,
+    "selected_channels": ["U", "V", "S", "T"],
+    "split_ratios": {
+      "train": 0.7,
+      "validation": 0.15,
+      "test": 0.15
+    }
+  }
+}
