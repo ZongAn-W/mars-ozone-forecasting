@@ -1,4 +1,4 @@
-﻿# Mars ozone forecasting with a shared seasonal–topographic gate
+# Mars ozone forecasting with a shared seasonal–topographic gate
 
 This repository contains the model, data preparation, and evaluation code for the paper's primary multi-step Mars ozone forecasting experiment. It implements the three-position additive shared gate and the reported 70/15/15 chronological evaluation protocol.
 
@@ -94,4 +94,3 @@ Please cite the software using the metadata in [`CITATION.cff`](CITATION.cff). T
 ## License
 
 The authors reserve all rights. See [`LICENSE`](LICENSE) for the terms that apply to this repository.
-
