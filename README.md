@@ -93,4 +93,4 @@ Please cite the software using the metadata in [`CITATION.cff`](CITATION.cff). T
 
 ## License
 
-The authors reserve all rights. See [`LICENSE`](LICENSE) for the terms that apply to this repository.
+Released under the [MIT License](LICENSE).
