@@ -1,16 +1,16 @@
-# Mars ozone forecasting with a shared seasonal–topographic gate
+# Shared Conditional Gating for Multi-Step Spatiotemporal Forecasting of Martian Ozone
 
-This repository contains the model, data preparation, and evaluation code for the paper's primary multi-step Mars ozone forecasting experiment. It implements the three-position additive shared gate and the reported 70/15/15 chronological evaluation protocol.
+This repository contains the model, data preparation, and evaluation code for the paper's primary multi-step Mars ozone forecasting experiment. It implements shared conditional gating (SCG): one bounded additive conditional gate with a single shared set of parameters is reused after spatial encoding, between the two temporal translator blocks, and before spatial decoding. The training and evaluation code follows the reported chronological 70/15/15 evaluation protocol.
 
 ## Model and experiment
 
 - Input sequence: 20 time steps on a 36 × 72 grid, with channels `[O3, U, V, S, T]`
 - Forecast horizon: 20 time steps
 - Auxiliary inputs: solar longitude (`Ls`) and MOLA topography
-- Model: `GateCompositionSimVP` with one shared additive gate at `enc_out`, `block`, and `dec_in`
-- Parameter count: 598,754
+- Model: `GateCompositionSimVP` implementing SCG with one shared conditional gate at `enc_out`, `block`, and `dec_in`; the gate uses static MOLA elevation and historical solar longitude (`Ls`) to produce bounded additive corrections
+- Parameter count: 598,754 (529,153 backbone + 69,601 shared gate)
 - Data split: chronological 70/15/15 split using `strict_timeline_windows_v1`
-- Training configuration: at most 20 epochs, effective batch size 16, learning rate 0.001, seeds 11/22/33, early-stopping patience 5
+- Training configuration: at most 20 epochs, nominal effective batch size 16 (micro-batch 8 × gradient accumulation 2), learning rate 0.001, seeds 11/22/33, early-stopping patience 5
 
 The model and training configuration is in [`src/main_model.json`](src/main_model.json). The training script records metrics, checkpoints, and run metadata under `outputs/`.
 
